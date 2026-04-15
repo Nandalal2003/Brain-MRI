@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEUROVISION+ -  Medical AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --primary-light: #818cf8;
+            --secondary: #0d9488;
+            --neuro-color: #7c3aed;
+            --chest-color: #0891b2;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1f2937;
+            --darker: #111827;
+            --light: #f8fafc;
+            --gray: #6b7280;
+            --border: #374151;
+            --card-bg: rgba(30, 41, 59, 0.7);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #e5e7eb;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: linear-gradient(90deg, var(--primary), var(--neuro-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #9ca3af;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav a:hover {
+            color: white;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--neuro-color));
+            transition: width 0.3s;
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(79, 70, 229, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.15) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            background: linear-gradient(90deg, #fff, var(--primary-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #cbd5e1;
+        }
+
+        .cta-btn {
+            background: linear-gradient(90deg, var(--primary), var(--neuro-color));
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(79, 70, 229, 0.6);
+        }
+
+        .ai-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1.25rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 12px;
+            min-width: 180px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .stat:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--neuro-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: #9ca3af;
+        }
+
+        /* Modality Selector */
+        .modality-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.75rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #9ca3af;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .modality-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .modality-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2.5rem;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modality-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--chest-color), var(--primary));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .modality-card.neuro::before {
+            background: linear-gradient(90deg, var(--neuro-color), var(--primary));
+        }
+
+        .modality-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .modality-card.active {
+            border-color: none;
+            background: rgba(30, 41, 59, 0.9);
+        }
+
+        .modality-card.active.neuro {
+            border-color: var(--neuro-color);
+        }
+
+        .modality-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modality-icon {
+            font-size: 2.5rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chest .modality-icon {
+            background: linear-gradient(135deg, var(--chest-color), #06b6d4);
+        }
+
+        .neuro .modality-icon {
+            background: linear-gradient(135deg, var(--neuro-color), #8b5cf6);
+        }
+
+        .modality-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+        }
+
+        .modality-desc {
+            color: #9ca3af;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .conditions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .condition-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chest .condition-badge {
+            background: rgba(8, 145, 178, 0.2);
+            color: #67e8f9;
+            border: 1px solid rgba(103, 232, 249, 0.3);
+        }
+
+        .neuro .condition-badge {
+            background: rgba(124, 58, 237, 0.2);
+            color: #c4b5fd;
+            border: 1px solid rgba(196, 181, 253, 0.3);
+        }
+
+        .accuracy-meter {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .accuracy-label {
+            font-size: 0.9rem;
+            color: #9ca3af;
+        }
+
+        .accuracy-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .chest .accuracy-value {
+            color: #22d3ee;
+        }
+
+        .neuro .accuracy-value {
+            color: #a78bfa;
+        }
+
+        /* Upload Section */
+        .upload-section {
+            padding: 80px 0;
+        }
+
+        .upload-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 900px;
+            margin: 0 auto;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .upload-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .current-modality {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .modality-indicator {
+            font-size: 2rem;
+        }
+
+        .modality-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .modality-info p {
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        .supported-formats {
+            display: flex;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .format-badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+        }
+
+        .upload-area {
+            border: 3px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 4rem 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.03);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-area::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: left 0.5s;
+        }
+
+        .upload-area:hover::before {
+            left: 100%;
+        }
+
+        .upload-area.dragover {
+            border-color: var(--primary);
+            background: rgba(79, 70, 229, 0.1);
+        }
+
+        .upload-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .upload-content h3 {
+            font-size: 1.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .upload-content p {
+            color: #9ca3af;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .upload-btn {
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+        }
+
+        .test-images {
+            margin-top: 2rem;
+        }
+
+        .test-images h4 {
+            margin-bottom: 1rem;
+            color: #9ca3af;
+            font-size: 1rem;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .test-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .test-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .test-preview {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .chest-test .test-preview {
+            background: linear-gradient(135deg, #0891b2, #0e7490);
+        }
+
+        .neuro-test .test-preview {
+            background: linear-gradient(135deg, #7c3aed, #5b21b6);
+        }
+
+        .test-card span {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        /* Loading Section */
+        .loading-section {
+            padding: 120px 0;
+            text-align: center;
+        }
+
+        .neuro-loader {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 3rem;
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .brain-animation {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 2rem;
+        }
+
+        .brain-hemisphere {
+            position: absolute;
+            width: 70px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--neuro-color), #8b5cf6);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            top: 25px;
+        }
+
+        .left-hemisphere {
+            left: 30px;
+            transform: rotate(-5deg);
+            animation: pulseLeft 2s ease-in-out infinite;
+        }
+
+        .right-hemisphere {
+            right: 30px;
+            transform: rotate(5deg);
+            animation: pulseRight 2s ease-in-out infinite 0.5s;
+        }
+
+        @keyframes pulseLeft {
+            0%, 100% { transform: rotate(-5deg) scale(1); }
+            50% { transform: rotate(-5deg) scale(1.05); }
+        }
+
+        @keyframes pulseRight {
+            0%, 100% { transform: rotate(5deg) scale(1); }
+            50% { transform: rotate(5deg) scale(1.05); }
+        }
+
+        .processing-steps {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .processing-step {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            opacity: 0.7;
+        }
+
+        .processing-step.active {
+            opacity: 1;
+        }
+
+        .step-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .chest-loading .step-icon {
+            background: rgba(8, 145, 178, 0.2);
+            color: #22d3ee;
+        }
+
+        .neuro-loading .step-icon {
+            background: rgba(124, 58, 237, 0.2);
+            color: #a78bfa;
+        }
+
+        /* Results Section */
+        .results-section {
+            padding: 80px 0;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .results-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .results-meta {
+            display: flex;
+            gap: 1.5rem;
+            color: #9ca3af;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .image-card {
+            grid-column: span 6;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .heatmap-card {
+            grid-column: span 6;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .diagnosis-card {
+            grid-column: span 8;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .confidence-card {
+            grid-column: span 4;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .image-container {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .heatmap-container {
+            background: #0f172a;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 300px;
+            position: relative;
+        }
+
+        .heatmap-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        /* Diagnosis Content */
+        .diagnosis-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .condition {
+            font-size: 2.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .severity-indicator {
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .severity-low {
+            background: rgba(34, 197, 94, 0.2);
+            color: #86efac;
+            border: 1px solid rgba(134, 239, 172, 0.3);
+        }
+
+        .severity-moderate {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fcd34d;
+            border: 1px solid rgba(252, 211, 77, 0.3);
+        }
+
+        .severity-high {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border: 1px solid rgba(252, 165, 165, 0.3);
+        }
+
+        .confidence-display {
+            text-align: center;
+        }
+
+        .confidence-value {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, #22c55e, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .confidence-label {
+            font-size: 1rem;
+            color: #9ca3af;
+        }
+
+        .confidence-bars {
+            margin-top: 2rem;
+        }
+
+        .confidence-bar {
+            margin-bottom: 1.25rem;
+        }
+
+        .bar-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .bar-label {
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .bar-percentage {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-light);
+        }
+
+        .bar-track {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1.5s ease-in-out;
+        }
+
+        .findings-section {
+            margin: 2.5rem 0;
+        }
+
+        .findings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .finding-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .finding-card.neuro {
+            border-left-color: var(--neuro-color);
+        }
+
+        .finding-title {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .finding-desc {
+            color: #9ca3af;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .recommendations-section {
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.15), rgba(124, 58, 237, 0.15));
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .recommendations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .recommendation-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .rec-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .chest-diagnosis .rec-icon {
+            background: rgba(8, 145, 178, 0.2);
+            color: #22d3ee;
+        }
+
+        .neuro-diagnosis .rec-icon {
+            background: rgba(124, 58, 237, 0.2);
+            color: #a78bfa;
+        }
+
+        .rec-content h5 {
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .rec-content p {
+            color: #9ca3af;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(17, 24, 39, 0.95);
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--neuro-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .footer-info {
+            color: #9ca3af;
+            font-size: 0.9rem;
+            text-align: right;
+        }
+
+        /* Animation for results */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: slideInUp 0.6s ease-out forwards;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .image-card,
+            .heatmap-card,
+            .diagnosis-card,
+            .confidence-card {
+                grid-column: span 12;
+            }
+            
+            .modality-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .stats {
+                gap: 1rem;
+            }
+            
+            .stat {
+                min-width: 140px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .nav {
+                gap: 1.5rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="logo-icon fas fa-brain"></i>
+                HYCOVIT+
+            </div>
+            <nav class="nav">
+                <a href="#home">Home</a>
+                <a href="#modality">Analysis</a>
+                <a href="#upload">Diagnose</a>
+                <a href="#about">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1> Medical AI Diagnosis</h1>
+                <p>Advanced deep learning for  Brain MRI analysis with clinical-grade accuracy. </p>
+                <button class="cta-btn" onclick="scrollToSection('upload')">
+                    <i class="fas fa-play-circle"></i>
+                    Start Diagnosis
+                </button>
+                
+                <div class="ai-badge">
+                    <i class="fas fa-bolt"></i>
+                    Powered by HyCoViT-Net Architecture
+                </div>
+                
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Conditions Detected</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">35s</div>
+                        <div class="stat-label">Average Analysis</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Clinical Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modality Selection -->
+    <section id="modality" class="modality-section">
+        <div class="container">
+            
+            
+            
+            <div class="modality-grid">
+                <!-- Chest X-Ray Card -->
+                
+
+                <!-- Brain MRI Card -->
+                <div class="modality-card neuro" id="brainCard" onclick="selectModality('neuro')">
+                    <div class="modality-header">
+                        <div class="modality-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div>
+                            <h3 class="modality-title">Brain MRI Analysis</h3>
+                            <p class="modality-desc">Advanced neuroimaging with 3D segmentation capabilities</p>
+                        </div>
+                    </div>
+                    
+                    <div class="conditions-grid">
+                        <div class="condition-badge">
+                            <i class="fas fa-tumor"></i>
+                            Glioma
+                        </div>
+                        <div class="condition-badge">
+                            <i class="fas fa-brain"></i>
+                            Meningioma
+                        </div>
+                        <div class="condition-badge">
+                            <i class="fas fa-gland"></i>
+                            Pituitary Tumor
+                        </div>
+                        <div class="condition-badge">
+                            <i class="fas fa-check-circle"></i>
+                            Normal Brain
+                        </div>
+                    </div>
+                    
+                    <div class="accuracy-meter">
+                        <span class="accuracy-label">Model Accuracy:</span>
+                        <span class="accuracy-value">99%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    
+   <section id="upload" class="upload-section">
+        <div class="container">
+            <div class="upload-card">
+                <div class="upload-header">
+                    <div class="current-modality">
+                        <div class="modality-info">
+                            <h3 id="currentModalityTitle">Brain MRI Analysis</h3>
+                            <p id="currentModalityDesc">Upload a brain MRI image for neurological assessment</p>
+                        </div>
+                    </div>
+                    
+                    <div class="supported-formats">
+                        <span class="format-badge">DICOM</span>
+                        <span class="format-badge">PNG</span>
+                        <span class="format-badge">JPG</span>
+                        <span class="format-badge">JPEG</span>
+                    </div>
+                </div>
+                
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h3>Drag &amp; Drop Medical Image</h3>
+                        <p id="uploadInstruction">Drop your Brain MRI image here or click to browse</p>
+                        <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                            <i class="fas fa-folder-open"></i>
+                            Choose Image File
+                        </button>
+                        <input type="file" id="fileInput" accept="image/*" hidden="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Loading Section -->
+    <section id="loading" class="loading-section hidden">
+        <div class="container">
+            <div class="neuro-loader">
+                <div class="brain-animation">
+                    <div class="brain-hemisphere left-hemisphere"></div>
+                    <div class="brain-hemisphere right-hemisphere"></div>
+                </div>
+                <h3 id="loadingTitle">Analyzing </h3>
+                <p id="loadingDesc">HyCoViT-Net is processing your image with deep learning models...</p>
+                
+                <div class="processing-steps">
+                    <div class="processing-step active" id="step1">
+                        <div class="step-icon">
+                            <i class="fas fa-upload"></i>
+                        </div>
+                        <span>Image Preprocessing</span>
+                    </div>
+                    <div class="processing-step" id="step2">
+                        <div class="step-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <span>Feature Extraction</span>
+                    </div>
+                    <div class="processing-step" id="step3">
+                        <div class="step-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <span>AI Analysis</span>
+                    </div>
+                    <div class="processing-step" id="step4">
+                        <div class="step-icon">
+                            <i class="fas fa-file-medical-alt"></i>
+                        </div>
+                        <span>Report Generation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="results-section hidden">
+        <div class="container">
+            <div class="results-header">
+                <h2 class="results-title">Diagnosis Report</h2>
+                <div class="results-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span id="reportDate">1/10/2026</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-clock"></i>
+                        <span id="analysisTime">-</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-code-branch"></i>
+                        <span>HyCoViT-Net v2.3</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="results-grid">
+                <!-- Original Image -->
+                <div class="image-card animate-in">
+                    <h3 class="card-title">
+                        <i class="fas fa-image"></i>
+                        Input Image
+                    </h3>
+                    <div class="image-container">
+                        <img id="originalImage" src="" alt="Medical Image">
+                    </div>
+                </div>
+
+                <!-- Heatmap -->
+                <div class="heatmap-card animate-in">
+                    <h3 class="card-title">
+                        <i class="fas fa-fire"></i>
+                        AI Attention Heatmap
+                    </h3>
+                    <div class="heatmap-container">
+                        <canvas id="heatmapCanvas" width="600" height="400"></canvas>
+                        <div class="heatmap-overlay" id="heatmapOverlay"></div>
+                    </div>
+                </div>
+
+                <!-- Diagnosis Details -->
+                <div class="diagnosis-card animate-in" id="diagnosisCard">
+                    <div class="diagnosis-header">
+                        <div class="condition" id="condition">
+                            <span id="conditionText">-</span>
+                            <span class="severity-indicator" id="severityIndicator">-</span>
+                        </div>
+                        <div class="confidence-display">
+                            <div class="confidence-value" id="confidenceValue">-</div>
+                            <div class="confidence-label">Confidence Score</div>
+                        </div>
+                    </div>
+                    
+                    <div class="findings-section">
+                        <h4>Clinical Findings:</h4>
+                        <div class="findings-grid" id="findingsGrid">
+                            <!-- Findings will be dynamically added here -->
+                        </div>
+                    </div>
+                    
+                    <div class="recommendations-section" id="recommendationsSection">
+                        <h4>Clinical Recommendations:</h4>
+                        <div class="recommendations-grid" id="recommendationsGrid">
+                            <!-- Recommendations will be dynamically added here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Confidence Breakdown -->
+                <div class="confidence-card animate-in">
+                    <h3 class="card-title">
+                        <i class="fas fa-chart-bar"></i>
+                        Confidence Breakdown
+                    </h3>
+                    <div class="confidence-bars" id="confidenceBars">
+                        <!-- Confidence bars will be dynamically added here -->
+                    </div>
+                    
+                    <div class="model-info" style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                        <h4 style="margin-bottom: 1rem; font-size: 1rem;">Model Insights</h4>
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+                            <i class="fas fa-robot" style="color: var(--primary-light);"></i>
+                            <span style="font-size: 0.9rem; color: #9ca3af;">HyCoViT-Net Architecture</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <i class="fas fa-database" style="color: var(--primary-light);"></i>
+                            <span style="font-size: 0.9rem; color: #9ca3af;">Trained on 25,000+ medical images</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('upload')">
+                    <i class="fas fa-redo"></i>
+                    Analyze Another Image
+                </button>
+                <button class="btn btn-secondary" onclick="generatePDFReport()">
+                    <i class="fas fa-download"></i>
+                    Download Full Report
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">HYCOVIT+</div>
+                <div class="footer-info">
+                    <p>© 2025 Advanced Medical AI System. For research and clinical support use.</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.85rem;">Always consult with healthcare professionals for final diagnosis.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+
+
+</body></html>
